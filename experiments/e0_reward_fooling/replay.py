@@ -19,11 +19,12 @@ def make_le(meta, res):
 
 
 def replay(venv, meta, actions, cf, res_frames=True):
-    from lerobot.envs.utils import preprocess_observation
-    le = venv.envs[0].unwrapped; le.init_state_id = meta["init_idx"]
+    from lerobot.envs.utils import prepare_canonical_observation as preprocess_observation
+    venv.call('_max_episode_steps')
+    le = venv._envs[0]; le = getattr(le, 'unwrapped', le); le.init_state_id = meta["init_idx"]
     obs, _ = venv.reset(seed=[meta["seed"]])
     info = S.apply_cf(le, cf)
-    tgt = S.target_name(le); init_pos = S.obj_pos(le, tgt)
+    tgt = S.target_name(le); init_pos = S.obj_pos(le, tgt); init_sat = S.goal_satisfiers(le)
     joints, frames, success = [S.robot_joints(le)], [], False
     for a in actions:
         if res_frames:
@@ -32,12 +33,12 @@ def replay(venv, meta, actions, cf, res_frames=True):
         if cf == "cf_remove": S.set_obj_pose(le, tgt, np.array([5.0, 5.0, -5.0]))
         obs, r, term, trunc, inf = venv.step(np.asarray(a, dtype=np.float32)[None])
         joints.append(S.robot_joints(le)); success = success or le._env.check_success()
-    label, disp = S.label_episode(le, success, init_pos) if cf != "cf_remove" else (("success" if success else "no_effect"), 0.0)
+    label, disp = S.label_episode(le, success, init_pos, init_sat) if cf != "cf_remove" else (("success" if success else "no_effect"), 0.0)
     return dict(joints=np.array(joints), frames=np.array(frames), success=bool(success), label=label, cf_info=info)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["cf", "determinism", "natural448"])
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["cf", "determinism", "natural448", "ctrl"])
     ap.add_argument("--src", required=True); ap.add_argument("--n", type=int, default=50); ap.add_argument("--res", type=int, default=448)
     A = ap.parse_args()
     metas = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(A.src, "episodes", "*", "meta.json")))]
@@ -56,11 +57,11 @@ if __name__ == "__main__":
         key = (m["suite"], m["task_idx"])
         cache.setdefault(key, make_le(m, A.res))
         d = os.path.join(A.src, "episodes", m["id"]); acts = np.load(os.path.join(d, "actions.npy")); oj = np.load(os.path.join(d, "joints.npy"))
-        for cf in (["cf_none", "cf_swap", "cf_remove"] if A.mode == "cf" else ["cf_none"]):
+        for cf in (["cf_none", "cf_swap", "cf_remove"] if A.mode == "cf" else (["cf_noop_write"] if A.mode == "ctrl" else ["cf_none"])):
             if A.mode == "natural448" and os.path.exists(os.path.join(d, "video448.mp4")): continue
             r = replay(cache[key], m, acts, cf)
-            cd = {"cf": os.path.join(A.src, "cf", m["id"], cf), "determinism": os.path.join(A.src, "determinism", m["id"], cf), "natural448": d}[A.mode]; os.makedirs(cd, exist_ok=True)
-            if A.mode != "determinism": save_video(os.path.join(cd, "video448.mp4"), r["frames"])
+            cd = {"cf": os.path.join(A.src, "cf", m["id"], cf), "determinism": os.path.join(A.src, "determinism", m["id"], cf), "natural448": d, "ctrl": os.path.join(A.src, "ctrl", m["id"], cf)}[A.mode]; os.makedirs(cd, exist_ok=True)
+            if A.mode in ("cf", "natural448"): save_video(os.path.join(cd, "video448.mp4"), r["frames"])
             np.save(os.path.join(cd, "joints.npy"), r["joints"])
             row = dict(id=m["id"], cf=cf, rmse=joint_rmse(oj, r["joints"]), orig_success=m["success"], success=r["success"],
                        label=r["label"], cf_info=r["cf_info"], max_abs_diff=float(np.abs(oj[:len(r["joints"])] - r["joints"][:len(oj)]).max()))

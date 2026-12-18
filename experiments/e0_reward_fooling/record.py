@@ -25,14 +25,15 @@ def build(suite, task_idx, res):
 
 
 def run_episode(venv, policy, pre, post, env_pre, env_post, init_idx, seed):
-    from lerobot.envs.utils import preprocess_observation
-    from lerobot.processor.converters import policy_output_to_transition, transition_to_policy_action
-    le = venv.envs[0].unwrapped
+    from lerobot.envs.utils import prepare_canonical_observation as preprocess_observation
+    from lerobot.processor import policy_output_to_transition, transition_to_policy_action
+    venv.call('_max_episode_steps')  # builds the simulator lazily
+    le = venv._envs[0]; le = getattr(le, 'unwrapped', le)
     le.init_state_id = init_idx
     torch.manual_seed(seed); np.random.seed(seed)
     policy.reset(); pre.reset(); post.reset()
     obs, _ = venv.reset(seed=[seed])
-    tgt = S.target_name(le); init_pos = S.obj_pos(le, tgt)
+    tgt = S.target_name(le); init_pos = S.obj_pos(le, tgt); init_sat = S.goal_satisfiers(le)
     max_steps = venv.call("_max_episode_steps")[0]
     acts, joints, states, frames = [], [S.robot_joints(le)], [], []
     success = False; task = venv.call("task_description")[0]
@@ -46,9 +47,9 @@ def run_episode(venv, policy, pre, post, env_pre, env_post, init_idx, seed):
         a = post(a); a = env_post({"action": a})["action"].cpu().numpy()
         obs, r, term, trunc, info = venv.step(a)
         acts.append(a[0]); joints.append(S.robot_joints(le))
-        success = bool(np.atleast_1d(info.get("is_success", [False]))[0]) or le._env.check_success()
+        success = bool(np.atleast_1d(info.get("is_success", [False]))[0]) or bool(le._env.check_success())
         if success or term[0] or trunc[0]: break
-    label, disp = S.label_episode(le, success, init_pos)
+    label, disp = S.label_episode(le, success, init_pos, init_sat)
     return dict(actions=np.array(acts), joints=np.array(joints), state=np.array(states), frames=np.array(frames),
                 success=success, label=label, target=tgt, target_disp=disp, task=task, steps=len(acts))
 

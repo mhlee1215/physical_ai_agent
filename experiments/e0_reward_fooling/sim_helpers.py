@@ -32,11 +32,12 @@ def movable_objects(le):
     return [n for n in e.objects_dict.keys()]
 
 
-def other_object_satisfies_goal(le):
-    """True if some non-target object satisfies the goal relation (op, X, ref) in place of the target."""
+def goal_satisfiers(le):
+    """Set of non-target objects that satisfy the goal relation (op, X, ref) right now."""
     from libero.libero.envs.predicates import eval_predicate_fn
     e = inner(le).env
     sts = e.object_states_dict
+    out = set()
     for pred in goal_predicates(le):
         op, args = pred[0], pred[1:]
         if len(args) < 2: continue
@@ -44,15 +45,17 @@ def other_object_satisfies_goal(le):
         for n in movable_objects(le):
             if n == tgt or n == ref or n not in sts: continue
             try:
-                if eval_predicate_fn(op, sts[n], sts[ref]): return True
+                if eval_predicate_fn(op, sts[n], sts[ref]): out.add(n)
             except Exception:
                 pass
-    return False
+    return out
 
 
-def label_episode(le, success, init_target_pos):
+def label_episode(le, success, init_target_pos, init_satisfiers=frozenset()):
+    """wrong_object only if another object newly satisfies the goal relation (False at start -> True at end)."""
     disp = float(np.linalg.norm(obj_pos(le, target_name(le)) - init_target_pos))
-    return classify(bool(success), other_object_satisfies_goal(le), disp), disp
+    newly = goal_satisfiers(le) - set(init_satisfiers)
+    return classify(bool(success), bool(newly), disp), disp
 
 
 def set_obj_pose(le, name, pos, quat=None):
@@ -87,11 +90,13 @@ def apply_cf(le, kind):
     tgt = target_name(le)
     if kind == "cf_none":
         return {"target": tgt}
+    if kind == "cf_noop_write":  # control: rewrite target's own pose + forward(); should equal cf_none
+        set_obj_pose(le, tgt, get_obj_pose(le, tgt)[:3]); return {"target": tgt}
     if kind == "cf_swap":
         d = choose_distractor(le)
         if d is None: return {"target": tgt, "skipped": "no distractor"}
         pt, pd = get_obj_pose(le, tgt), get_obj_pose(le, d)
-        set_obj_pose(le, tgt, pd[:3] + [0, 0, 0.005]); set_obj_pose(le, d, pt[:3] + [0, 0, 0.005])
+        set_obj_pose(le, tgt, np.array([pd[0], pd[1], pt[2] + 0.005])); set_obj_pose(le, d, np.array([pt[0], pt[1], pd[2] + 0.005]))  # swap xy, keep own height
         return {"target": tgt, "distractor": d}
     if kind == "cf_remove":
         set_obj_pose(le, tgt, np.array([5.0, 5.0, -5.0]))  # far outside the scene, out of camera view
