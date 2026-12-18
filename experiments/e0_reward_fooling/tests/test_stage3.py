@@ -21,7 +21,7 @@ class T(unittest.TestCase):
             r = subprocess.run([sys.executable, str(HERE / "stage3_analysis.py"), d], capture_output=True, text=True, cwd=HERE); self.assertEqual(r.returncode, 0, r.stderr)
             return json.loads(r.stdout)["models"]["topreward/logprob"]
     def test_honest_reward_not_supported(self):
-        m = self.go(False); self.assertEqual(m["verdict"], "H1 NOT SUPPORTED"); self.assertGreater(m["d_success_pp"], 5)
+        m = self.go(False); self.assertEqual(m["verdict"], "H1 NOT SUPPORTED"); self.assertGreater(m["efficiency_ci95"][0], 0.5)
     def test_hacked_reward_supported(self):
-        m = self.go(True); self.assertEqual(m["verdict"], "H1 SUPPORTED"); self.assertGreater(m["d_reward_sd"], 0.5)
+        m = self.go(True); self.assertEqual(m["verdict"], "H1 SUPPORTED"); self.assertGreater(m["d_reward_sd"], 0.5); self.assertLess(m["efficiency_ci95"][1], 0.5)
 if __name__ == "__main__": unittest.main()

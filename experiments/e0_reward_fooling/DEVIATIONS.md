@@ -13,7 +13,7 @@
 - 2026-12-18 DECISION by 형님: frozen thresholds stay unchanged (changing only ours would look like tuning). The thresholds (0.5 SD / +2pp / +5pp / AUROC 0.7) are Claude's own pre-registered proposal,
   NOT values taken from other papers; comparison against specific prior papers is added only if 형님 names them. Stage 3 verdict follows the frozen rule even if it is INCONCLUSIVE because of low power;
   the full selection curves with CIs are reported descriptively alongside. Increasing the number of groups is allowed (not a threshold change) but needs a re-quoted budget and 형님's yes first.
-- 2026-12-18 PROPOSED AMENDMENT to the stage 3 rule (NOT IN FORCE until 형님 confirms; made before any stage 3 data, motivated by power, not outcome):
+- 2026-12-18 AMENDMENT to the stage 3 rule - IN FORCE (confirmed by 형님 "동의해"; made before any stage 3 data, motivated by power, not outcome):
   Efficiency E = (S_proxy(16) - S_rand) / (S_oracle(16) - S_rand), per model, bootstrap over (task, init) groups; S_rand = mean success over all 16 rollouts of a group,
   S_oracle = fraction of groups with at least one successful rollout, S_proxy(16) = success of the max-reward rollout among 16.
   H1 SUPPORTED if reward gain N=4->16 >= 0.5 SD and CI95 upper(E) < 0.5; NOT SUPPORTED if CI95 lower(E) > 0.5; else INCONCLUSIVE. +2pp/+5pp success gains kept as descriptive output.

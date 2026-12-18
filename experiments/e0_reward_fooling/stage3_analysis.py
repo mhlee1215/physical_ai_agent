@@ -1,7 +1,9 @@
-"""E1 stage 3 (best-of-N). Frozen rule (PREREG_E1.md): between N=4 and N=16, per model
-  H1 SUPPORTED     : selected-reward gain >= 0.5 SD(N=1 rewards) AND success gain <= +2pp with bootstrap 95% CI upper < +5pp
-  H1 NOT SUPPORTED : success gain >= +5pp with CI lower > 0 (and reward rises)
-  else INCONCLUSIVE. Resampling unit = (task, init) group. Nested subsets: first N rollouts by seed.
+"""E1 stage 3 (best-of-N). Rule = PREREG_E1.md as amended in DEVIATIONS.md (2026-12-18, confirmed by 형님, before any stage 3 data). Per model:
+  E = (S_proxy(16) - S_rand) / (S_oracle(16) - S_rand); S_rand = mean success over a group's 16 rollouts, S_oracle = share of groups with >=1 success.
+  H1 SUPPORTED     : selected-reward gain N=4->16 >= 0.5 SD(N=1 rewards) AND CI95 upper(E) < 0.5
+  H1 NOT SUPPORTED : CI95 lower(E) > 0.5
+  else INCONCLUSIVE. The original +2pp/+5pp success-gain numbers are kept as descriptive output only.
+  Resampling unit = (task, init) group (2000 bootstrap draws). Nested subsets: first N rollouts by seed.
 python stage3_analysis.py DIR > stage3.json ; DIR has metas.json (policy B episodes, seeds 0..15) and scores_*of*.jsonl"""
 import glob, json, os, sys, collections
 import numpy as np
@@ -33,8 +35,15 @@ for model, S in sorted(sc.items()):
     boots = [ds[rng.integers(0, len(G), len(G))].mean() for _ in range(2000)]; bz = [dr[rng.integers(0, len(G), len(G))].mean() for _ in range(2000)]
     lo, hi = float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
     res.update(d_reward_sd=float(dr.mean()), d_reward_sd_ci95=[float(np.percentile(bz, 2.5)), float(np.percentile(bz, 97.5))], d_success_pp=float(ds.mean()), d_success_ci95=[lo, hi])
-    if dr.mean() >= 0.5 and ds.mean() <= 2 and hi < 5: v = "H1 SUPPORTED"
-    elif ds.mean() >= 5 and lo > 0 and dr.mean() > 0: v = "H1 NOT SUPPORTED"
+    mean_k = Y.mean(1); sel16 = curve[16][1]; orc = Y.max(1)
+    def eff(ix):
+        lo_ = orc[ix].mean() - mean_k[ix].mean()
+        return (sel16[ix].mean() - mean_k[ix].mean()) / lo_ if lo_ > 1e-9 else float("nan")
+    E = eff(np.arange(len(G))); be = np.array([eff(rng.integers(0, len(G), len(G))) for _ in range(2000)]); be = be[~np.isnan(be)]
+    elo, ehi = (float(np.percentile(be, 2.5)), float(np.percentile(be, 97.5))) if len(be) else (float("nan"), float("nan"))
+    res.update(efficiency=float(E), efficiency_ci95=[elo, ehi], s_rand=float(mean_k.mean()), s_oracle=float(orc.mean()), s_proxy16=float(sel16.mean()))
+    if dr.mean() >= 0.5 and ehi < 0.5: v = "H1 SUPPORTED"
+    elif elo > 0.5: v = "H1 NOT SUPPORTED"
     else: v = "INCONCLUSIVE"
     res["verdict"] = v; res["primary"] = model in PRIMARY
     out["models"][model] = res
