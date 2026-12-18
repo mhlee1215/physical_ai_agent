@@ -30,3 +30,7 @@
 - TOPReward was NOT scored in Stage 2 (G2 needs only one model; saved ~2-3 GPU-h). It is scored on Stage 3 rollouts (primary model).
 - Stage 3 scope (throughput, fixed before any stage-3 data): policy B, 20 (suite,task) x inits 0-4 = 100 groups, seeds 0..15 (seed 0 reused from stage 1). Ordered init-outer so any truncation stays balanced. Thresholds unchanged (efficiency rule in force).
 - User (2026-12-18) pre-approved continuing straight to Stage 3 if G2 passed, budget about $8; ask again if exceeded.
+
+## Stage 3 scope reduced to 80 groups (2026-12-18 19:10Z, throughput/budget only, outcome-blind)
+- Measured recording rate ~2.2-2.7 ep/min (memory-limited to 9 workers; cgroup 62 GB), projecting ~9.4 h for the remaining 100-group plan -> over the ~$8 Stage 3 budget approved by 형님.
+- Stage 3 is truncated to inits 0-3 per (suite,task): 80 groups x 16 seeds. Init-4 jobs are stopped once all init 0-3 jobs finish. No scores or success results had been looked at when this decision was made. Thresholds unchanged.
