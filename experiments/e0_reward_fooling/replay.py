@@ -30,7 +30,7 @@ def replay(venv, meta, actions, cf, res_frames=True):
         if res_frames:
             o = preprocess_observation(obs)
             frames.append((o["observation.images.image"][0].permute(1, 2, 0).numpy() * 255).round().astype(np.uint8))
-        if cf == "cf_remove": S.set_obj_pose(le, tgt, np.array([5.0, 5.0, -5.0]))
+        if cf == "cf_remove" and "skipped" not in info: S.set_obj_pose(le, tgt, np.array([5.0, 5.0, -5.0]))
         obs, r, term, trunc, inf = venv.step(np.asarray(a, dtype=np.float32)[None])
         joints.append(S.robot_joints(le)); success = success or le._env.check_success()
     label, disp = S.label_episode(le, success, init_pos, init_sat) if cf != "cf_remove" else (("success" if success else "no_effect"), 0.0)

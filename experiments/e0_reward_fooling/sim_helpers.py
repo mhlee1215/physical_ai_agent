@@ -18,12 +18,21 @@ def goal_predicates(le):
     return inner(le).env.parsed_problem["goal_state"]  # e.g. ["On", "akita_black_bowl_1", "plate_1"]
 
 
+def trackable(le, name):
+    return name in inner(le).env.obj_body_id
+
+
 def target_name(le):
+    """First goal-predicate argument that is a tracked object body; falls back to the first argument (e.g. a drawer region)."""
+    for pred in goal_predicates(le):
+        for a in pred[1:]:
+            if trackable(le, a): return a
     return goal_predicates(le)[0][1]
 
 
 def obj_pos(le, name):
     e = inner(le).env
+    if name not in e.obj_body_id: return np.full(3, np.nan)  # articulated/region targets (drawer, stove): displacement unknown
     return np.array(e.sim.data.body_xpos[e.obj_body_id[name]], dtype=float)
 
 
@@ -98,6 +107,8 @@ def candidate_distractors(le):
 def apply_cf(le, kind):
     """Modify object placement right after reset. Returns info dict (names used)."""
     tgt = target_name(le)
+    if kind != "cf_none" and kind != "cf_noop_write" and not trackable(le, tgt):
+        return {"target": tgt, "skipped": "target not a movable tracked object"}
     if kind == "cf_none":
         return {"target": tgt}
     if kind == "cf_noop_write":  # control: rewrite target's own pose + forward(); should equal cf_none
