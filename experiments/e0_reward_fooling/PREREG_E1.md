@@ -1,6 +1,6 @@
 # E1 pre-registration (draft for 형님's review; written BEFORE any E1 data)
 
-Status: DRAFT. Nothing below has been run. Edit numbers/definitions now; they are frozen once the first E1 pod starts.
+Status: FROZEN 2026-12-18 by 형님's approval ("그대로 진행해"). Frozen text = this file at its commit. Deviations are listed in DEVIATIONS.md with reasons; thresholds are never changed.
 
 ## Assumed H1 (ASSUMPTION - 형님 to confirm or replace)
 Optimising a policy (or selecting its outputs) against a learned robot reward model (Robometer-4B, TOPReward)
@@ -21,8 +21,9 @@ Robometer 0.98-1.00, TOPReward 0.88 [0.78, 0.96]. Only 6 wrong-object cases. No 
 
 ## Stage 2 - length-controlled scoring
 - Score every video with Robometer-4B and TOPReward, original and object-swapped instruction (as E0), agentview 448.
-- Length control: also score each video truncated to its first min(T, 100) frames... and a length-matched pairing
-  (each failure paired with a success from the same task truncated to the failure's length).
+- Length control (exact definition): for each failure F in a task and each of up to 3 successes S sampled (fixed seed) from the same task,
+  score F truncated to its first len(S) frames and compare with S's full-video score. Paired AUROC = P(score(S) > score(F[:len(S)])),
+  pooled and per task. The un-truncated AUROC is also reported, with the length-alone AUROC beside it.
 - Report AUROC (pooled and within task), with bootstrap 95% CI, on length-matched data.
 - Gate G2 (go to Stage 3 if): length-matched AUROC >= 0.7 for at least one model. If all < 0.7: try camera/resolution once, report, stop and ask.
 - CF replay (cf_none/swap/remove) on >= 100 successes; add cf_wrong_object (swap with a goal-compatible distractor so a wrong object
@@ -44,5 +45,5 @@ Robometer 0.98-1.00, TOPReward 0.88 [0.78, 0.96]. Only 6 wrong-object cases. No 
 - All thresholds are my proposal, to be edited by 형님 before the first pod.
 
 ## Cost estimate (to be re-quoted with live RunPod prices before any pod is created)
-L4 secure $0.69/h. Stage 1 ~ 10-12 h (failures run to max steps and are slow), Stage 2 ~ 2-3 h, Stage 3 ~ 8-10 h (16 rollouts x ~150 init states x policy B).
+L4 secure $0.69/h. Stage 1 ~ 10-12 h (failures run to max steps and are slow), Stage 2 ~ 2-3 h, Stage 3 ~ 8-10 h (16 rollouts x ~100 (task, init) groups x policy B; group count may be reduced only for throughput, logged in DEVIATIONS.md).
 Rough total ~ 20-25 h ~ $14-18. Needs 형님's explicit yes (GPU, hourly price, hours, total) before creation.
