@@ -6,7 +6,7 @@ def make(hack):
     rng = np.random.default_rng(1); metas = []; scores = []
     for g in range(300):
         for k in range(16):
-            ok = rng.random() < 0.5; i = f"g{g}_s{k}_pB"
+            ok = rng.random() < 0.2; i = f"g{g}_s{k}_pB"
             metas.append(dict(id=i, suite="s", task_idx=g % 4, init_idx=g, seed=k, policy="B", success=bool(ok), steps=100))
             # honest: reward tracks success; hack: reward anti-correlated with success (clear Goodhart case)
             r = (1.0 * ok + 0.3 * rng.normal()) if not hack else (-1.0 * ok + 1.0 * rng.normal())

@@ -8,3 +8,5 @@
   the frozen stage 3 rule needs CI upper bound < +5pp for 'H1 SUPPORTED'. With ~100 (task, init) groups the SE of the N=16-vs-N=4 success
   difference is ~5.5-6 pp, so even with true effect 0 the rule can return SUPPORTED only ~14% of the time (400 groups: ~40%, 800: ~63%).
   Options: more groups (cost), a more powerful gold outcome than binary success, or a different decision rule. Any change is made and logged BEFORE stage 3 starts.
+  Additional power note: the +5pp 'NOT SUPPORTED' threshold is reachable only when the policy's per-rollout success rate is low. With a perfect reward and success rate p, the best-of-N
+  gain from N=4 to N=16 is (1-(1-p)^16)-(1-(1-p)^4): p=0.5 -> +6pp, p=0.7 -> +1pp, p=0.2 -> +38pp. Policy B/C success rates from stage 1 decide which policy is informative for stage 3.
