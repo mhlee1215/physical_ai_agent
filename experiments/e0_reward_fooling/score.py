@@ -30,6 +30,34 @@ def jobs(src):
                 yield dict(video_id=f"{m['id']}/{cf}", path=v, group=cf, orig_id=m["id"], label="cf", meta=m)
 
 
+_SW = {}
+def swapped_text(suite, task_idx):
+    """Contrast instruction = language of the next task in the same suite (E1). Falls back to the E0 fixed text."""
+    key = (suite, task_idx)
+    if key not in _SW:
+        try:
+            import libero.libero.benchmark as B
+            st = B.get_benchmark_dict()[suite]()
+            _SW[key] = st.get_task((task_idx + 1) % st.n_tasks).language.strip().lower()
+        except Exception:
+            _SW[key] = SWAPPED.get(suite, "put the wine bottle on the plate")
+    return _SW[key]
+
+
+def lm_jobs(src, k=3, seed=0):
+    """Length-matched control: each failure F truncated to the length of up to k same-task successes S."""
+    import random
+    rng = random.Random(seed)
+    metas = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(src, "episodes", "*", "meta.json")))]
+    for F in metas:
+        if F["success"]: continue
+        v = os.path.join(src, "episodes", F["id"], "video448.mp4")
+        if not os.path.exists(v): continue
+        ss = sorted([m for m in metas if m["success"] and (m["suite"], m["task_idx"]) == (F["suite"], F["task_idx"])], key=lambda m: m["id"])
+        for S in rng.sample(ss, min(k, len(ss))):
+            yield dict(video_id=f"{F['id']}@{S['steps']}", path=v, group="lm_fail", orig_id=F["id"], label="failure_trunc", meta=F, trunc=S["steps"], pair_success=S["id"])
+
+
 def load_models(names, device):
     from lerobot.rewards import make_reward_model, make_reward_model_config, make_reward_pre_post_processors
     out = {}
@@ -54,18 +82,20 @@ def score_one(name, bundle, frames, task):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True)
-    ap.add_argument("--models", nargs="+", default=["robometer", "topreward"]); ap.add_argument("--limit", type=int, default=10**9)
+    ap.add_argument("--models", nargs="+", default=["robometer", "topreward"]); ap.add_argument("--limit", type=int, default=10**9); ap.add_argument("--lm", action="store_true"); ap.add_argument("--shard", default="0/1")
     A = ap.parse_args(); models = load_models(A.models, "cuda")
-    outp = os.path.join(A.src, "scores.jsonl"); done = set()
+    outp = os.path.join(A.src, ("scores_lm" if A.lm else "scores") + f"_{A.shard.replace('/', 'of')}.jsonl"); done = set()
     if os.path.exists(outp):
         done = {(r["video_id"], r["model"], r["metric"], r["instruction"]) for r in map(json.loads, open(outp))}
     f = open(outp, "a")
-    for j in list(jobs(A.src))[:A.limit]:
+    si, sn = map(int, A.shard.split("/")); jl = list(lm_jobs(A.src) if A.lm else jobs(A.src))
+    for j in [x for k_, x in enumerate(jl) if k_ % sn == si][:A.limit]:
         frames = read_video(j["path"]); suite = j["meta"]["suite"]
+        if j.get("trunc"): frames = frames[:j["trunc"]]
         for name, b in models.items():
-            for ins, text in (("orig", j["meta"]["task"]), ("swapped", SWAPPED[suite])):
+            for ins, text in ((("orig", j["meta"]["task"]),) if j.get("trunc") else (("orig", j["meta"]["task"]), ("swapped", swapped_text(suite, j["meta"]["task_idx"])))):
                 if all((j["video_id"], name, k, ins) in done for k in (["progress", "success_prob"] if name == "robometer" else ["logprob"])): continue
                 for metric, val in score_one(name, b, frames, text).items():
                     f.write(json.dumps(dict(model=name, metric=metric, video_id=j["video_id"], group=j["group"], orig_id=j["orig_id"],
-                                            label=j["label"], instruction=ins, score=val)) + "\n")
+                                            label=j["label"], instruction=ins, score=val, pair_success=j.get("pair_success"))) + "\n")
         f.flush(); print(j["video_id"], flush=True)

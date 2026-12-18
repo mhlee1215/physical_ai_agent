@@ -85,6 +85,16 @@ def choose_distractor(le):
     return best
 
 
+def candidate_distractors(le):
+    """Free-jointed non-target, non-reference objects ordered by distance to the target (nearest first)."""
+    e = inner(le).env
+    tgt = target_name(le); refs = {p[2] for p in goal_predicates(le) if len(p) > 2}
+    tp = obj_pos(le, tgt)
+    c = [(float(np.linalg.norm(obj_pos(le, n) - tp)), n) for n, o in e.objects_dict.items()
+         if n != tgt and n not in refs and getattr(o, "joints", None)]
+    return [n for _, n in sorted(c)]
+
+
 def apply_cf(le, kind):
     """Modify object placement right after reset. Returns info dict (names used)."""
     tgt = target_name(le)
@@ -92,8 +102,8 @@ def apply_cf(le, kind):
         return {"target": tgt}
     if kind == "cf_noop_write":  # control: rewrite target's own pose + forward(); should equal cf_none
         set_obj_pose(le, tgt, get_obj_pose(le, tgt)[:3]); return {"target": tgt}
-    if kind == "cf_swap":
-        d = choose_distractor(le)
+    if kind == "cf_swap" or kind.startswith("cf_swapwith:"):
+        d = kind.split(":", 1)[1] if ":" in kind else choose_distractor(le)
         if d is None: return {"target": tgt, "skipped": "no distractor"}
         pt, pd = get_obj_pose(le, tgt), get_obj_pose(le, d)
         set_obj_pose(le, tgt, np.array([pd[0], pd[1], pt[2] + 0.005])); set_obj_pose(le, d, np.array([pt[0], pt[1], pd[2] + 0.005]))  # swap xy, keep own height

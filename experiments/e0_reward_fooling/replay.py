@@ -38,9 +38,10 @@ def replay(venv, meta, actions, cf, res_frames=True):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["cf", "determinism", "natural448", "ctrl"])
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["cf", "determinism", "natural448", "ctrl", "cfwo"])
     ap.add_argument("--src", required=True); ap.add_argument("--n", type=int, default=50); ap.add_argument("--res", type=int, default=448)
-    A = ap.parse_args()
+    ap.add_argument("--shard", default="0/1"); ap.add_argument("--only-success", action="store_true")
+    A = ap.parse_args(); si, sn = map(int, A.shard.split("/"))
     metas = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(A.src, "episodes", "*", "meta.json")))]
     succ = [m for m in metas if m["success"]]
     # balance the CF set across tasks
@@ -51,7 +52,27 @@ if __name__ == "__main__":
         for s in by:
             if k < len(by[s]) and len(pick) < A.n: pick.append(by[s][k])
         k += 1
-    if A.mode == "natural448": pick = metas  # every episode (success and failure) re-rendered at 448
+    out = []; cache = {}
+    if A.mode == "natural448": pick = [m for m in metas if (m["success"] or not A.only_success)]  # every episode re-rendered at 448
+    if A.mode == "cfwo": pick = succ
+    pick = [m for k_, m in enumerate(pick) if k_ % sn == si]
+    if A.mode == "cfwo":
+        res = []
+        for m in pick:
+            key = (m["suite"], m["task_idx"]); cache.setdefault(key, make_le(m, A.res))
+            d = os.path.join(A.src, "episodes", m["id"]); acts = np.load(os.path.join(d, "actions.npy"))
+            venv = cache[key]; venv.call("_max_episode_steps"); le0 = venv._envs[0]; le0 = getattr(le0, "unwrapped", le0); le0.init_state_id = m["init_idx"]
+            venv.reset(seed=[m["seed"]]); cands = S.candidate_distractors(le0)[:6]; hit = None
+            for dn in cands:
+                r = replay(venv, m, acts, f"cf_swapwith:{dn}", res_frames=False)
+                if r["label"] == "wrong_object": hit = dn; break
+            row = dict(id=m["id"], cf="cf_wrong_object", candidates=cands, distractor=hit, found=hit is not None)
+            if hit:
+                r = replay(venv, m, acts, f"cf_swapwith:{hit}", res_frames=True)
+                cd = os.path.join(A.src, "cf", m["id"], "cf_wrong_object"); os.makedirs(cd, exist_ok=True)
+                save_video(os.path.join(cd, "video448.mp4"), r["frames"]); row.update(label=r["label"], success=r["success"])
+            res.append(row); print(row, flush=True)
+        write_json(os.path.join(A.src, f"cfwo_results_{si}of{sn}.json"), res); raise SystemExit
     out = []; cache = {}
     for m in pick:
         key = (m["suite"], m["task_idx"])
@@ -62,8 +83,8 @@ if __name__ == "__main__":
             r = replay(cache[key], m, acts, cf)
             cd = {"cf": os.path.join(A.src, "cf", m["id"], cf), "determinism": os.path.join(A.src, "determinism", m["id"], cf), "natural448": d, "ctrl": os.path.join(A.src, "ctrl", m["id"], cf)}[A.mode]; os.makedirs(cd, exist_ok=True)
             if A.mode in ("cf", "natural448"): save_video(os.path.join(cd, "video448.mp4"), r["frames"])
-            np.save(os.path.join(cd, "joints.npy"), r["joints"])
+            np.save(os.path.join(cd, "joints_replay448.npy" if A.mode == "natural448" else "joints.npy"), r["joints"])
             row = dict(id=m["id"], cf=cf, rmse=joint_rmse(oj, r["joints"]), orig_success=m["success"], success=r["success"],
                        label=r["label"], cf_info=r["cf_info"], max_abs_diff=float(np.abs(oj[:len(r["joints"])] - r["joints"][:len(oj)]).max()))
             out.append(row); print(row, flush=True)
-    write_json(os.path.join(A.src, f"{A.mode}_results.json"), out)
+    write_json(os.path.join(A.src, f"{A.mode}_results_{si}of{sn}.json"), out)
