@@ -107,7 +107,7 @@ def candidate_distractors(le):
 def apply_cf(le, kind):
     """Modify object placement right after reset. Returns info dict (names used)."""
     tgt = target_name(le)
-    if kind != "cf_none" and kind != "cf_noop_write" and not trackable(le, tgt):
+    if kind != "cf_none" and kind != "cf_noop_write" and (not trackable(le, tgt) or tgt not in inner(le).env.objects_dict):
         return {"target": tgt, "skipped": "target not a movable tracked object"}
     if kind == "cf_none":
         return {"target": tgt}

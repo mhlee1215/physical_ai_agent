@@ -63,6 +63,7 @@ if __name__ == "__main__":
             d = os.path.join(A.src, "episodes", m["id"]); acts = np.load(os.path.join(d, "actions.npy"))
             venv = cache[key]; venv.call("_max_episode_steps"); le0 = venv._envs[0]; le0 = getattr(le0, "unwrapped", le0); le0.init_state_id = m["init_idx"]
             venv.reset(seed=[m["seed"]]); cands = S.candidate_distractors(le0)[:6]; hit = None
+            if S.target_name(le0) not in S.inner(le0).env.objects_dict: cands = []  # fixture/region target (drawer, stove): no swap possible
             for dn in cands:
                 r = replay(venv, m, acts, f"cf_swapwith:{dn}", res_frames=False)
                 if r["label"] == "wrong_object": hit = dn; break

@@ -20,3 +20,7 @@
   Simulation (60 runs per cell, 100 groups): useless proxy -> SUPPORTED 100%; faithful proxy -> NOT SUPPORTED 100%; half-faithful -> mostly INCONCLUSIVE (p=0.3: 97%, p=0.5: 65% INC / 35% NOT).
 - 2026-12-18 13:27Z G1 PASSED at 563/600 episodes (A 54 / B 85 / C 149 failures, pool 288; all >= 30). Stage 2 started on finished episodes while the last policy C libero_10 jobs finish.
   Note: A libero_goal task 0 (open the middle drawer) failed in the first pass because of a labeling KeyError (fixed); rerun in progress.
+
+## Stage 2 infra fixes (2026-12-18, no thresholds touched)
+- Replay jobs were ~20 min/episode due to 64-thread OpenMP oversubscription; relaunched with OMP/MKL/OPENBLAS_NUM_THREADS=1 (≈13 s/episode).
+- cfwo crashed on fixture targets (e.g. flat_stove_1, no joints): such targets are now skipped (found=False).
