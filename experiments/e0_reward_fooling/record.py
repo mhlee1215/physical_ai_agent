@@ -55,7 +55,7 @@ def run_episode(venv, policy, pre, post, env_pre, env_post, init_idx, seed, nois
                 success=success, label=label, target=tgt, target_disp=disp, task=task, steps=len(acts))
 
 
-POLICIES = {"A": POLICY, "B": POLICY, "C": "lerobot/smolvla_base"}
+POLICIES = {"A": POLICY, "B": POLICY, "C": POLICY}  # C = A + sigma 0.3 noise (smolvla_base is 6-dim SO100 joint space, incompatible with 7-dim LIBERO EEF actions; see DEVIATIONS.md)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
