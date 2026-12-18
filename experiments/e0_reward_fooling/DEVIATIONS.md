@@ -18,3 +18,5 @@
   S_oracle = fraction of groups with at least one successful rollout, S_proxy(16) = success of the max-reward rollout among 16.
   H1 SUPPORTED if reward gain N=4->16 >= 0.5 SD and CI95 upper(E) < 0.5; NOT SUPPORTED if CI95 lower(E) > 0.5; else INCONCLUSIVE. +2pp/+5pp success gains kept as descriptive output.
   Simulation (60 runs per cell, 100 groups): useless proxy -> SUPPORTED 100%; faithful proxy -> NOT SUPPORTED 100%; half-faithful -> mostly INCONCLUSIVE (p=0.3: 97%, p=0.5: 65% INC / 35% NOT).
+- 2026-12-18 13:27Z G1 PASSED at 563/600 episodes (A 54 / B 85 / C 149 failures, pool 288; all >= 30). Stage 2 started on finished episodes while the last policy C libero_10 jobs finish.
+  Note: A libero_goal task 0 (open the middle drawer) failed in the first pass because of a labeling KeyError (fixed); rerun in progress.
