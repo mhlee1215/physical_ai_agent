@@ -24,3 +24,9 @@
 ## Stage 2 infra fixes (2026-12-18, no thresholds touched)
 - Replay jobs were ~20 min/episode due to 64-thread OpenMP oversubscription; relaunched with OMP/MKL/OPENBLAS_NUM_THREADS=1 (≈13 s/episode).
 - cfwo crashed on fixture targets (e.g. flat_stove_1, no joints): such targets are now skipped (found=False).
+
+## G2 PASSED -> Stage 3 started (2026-12-18, ~17:30Z)
+- Stage 2 (600 episodes; 276 success / 324 failures; B 85, C 183 failures): length-alone AUROC 0.971; length-matched paired AUROC robometer/progress 0.961 [0.945,0.976], robometer/success_prob 0.976 [0.963,0.988] (886 pairs). G2 (any model >=0.7) PASSED. Replay at 448 agreed with recorded success in 265/268 episodes checked at the time.
+- TOPReward was NOT scored in Stage 2 (G2 needs only one model; saved ~2-3 GPU-h). It is scored on Stage 3 rollouts (primary model).
+- Stage 3 scope (throughput, fixed before any stage-3 data): policy B, 20 (suite,task) x inits 0-4 = 100 groups, seeds 0..15 (seed 0 reused from stage 1). Ordered init-outer so any truncation stays balanced. Thresholds unchanged (efficiency rule in force).
+- User (2026-12-18) pre-approved continuing straight to Stage 3 if G2 passed, budget about $8; ask again if exceeded.
