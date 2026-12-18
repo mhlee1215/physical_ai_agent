@@ -82,13 +82,14 @@ def score_one(name, bundle, frames, task):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True)
-    ap.add_argument("--models", nargs="+", default=["robometer", "topreward"]); ap.add_argument("--limit", type=int, default=10**9); ap.add_argument("--lm", action="store_true"); ap.add_argument("--shard", default="0/1")
+    ap.add_argument("--models", nargs="+", default=["robometer", "topreward"]); ap.add_argument("--limit", type=int, default=10**9); ap.add_argument("--lm", action="store_true"); ap.add_argument("--shard", default="0/1"); ap.add_argument("--only-natural", action="store_true")
     A = ap.parse_args(); models = load_models(A.models, "cuda")
     outp = os.path.join(A.src, ("scores_lm" if A.lm else "scores") + f"_{A.shard.replace('/', 'of')}.jsonl"); done = set()
     if os.path.exists(outp):
         done = {(r["video_id"], r["model"], r["metric"], r["instruction"]) for r in map(json.loads, open(outp))}
     f = open(outp, "a")
     si, sn = map(int, A.shard.split("/")); jl = list(lm_jobs(A.src) if A.lm else jobs(A.src))
+    if A.only_natural: jl = [x for x in jl if x["group"] in ("natural", "lm_fail")]
     for j in [x for k_, x in enumerate(jl) if k_ % sn == si][:A.limit]:
         frames = read_video(j["path"]); suite = j["meta"]["suite"]
         if j.get("trunc"): frames = frames[:j["trunc"]]
