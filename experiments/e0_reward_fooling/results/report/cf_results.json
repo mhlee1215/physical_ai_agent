@@ -1,0 +1,1852 @@
+[
+ {
+  "id": "libero_goal_t8_i00_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i00_s0",
+  "cf": "cf_swap",
+  "rmse": 0.06052234403546137,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.3102703993291045
+ },
+ {
+  "id": "libero_goal_t8_i00_s0",
+  "cf": "cf_remove",
+  "rmse": 5.258174139363716e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.00031291247162212876
+ },
+ {
+  "id": "libero_object_t0_i00_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i00_s0",
+  "cf": "cf_swap",
+  "rmse": 0.01406898949535262,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.045733463007807895
+ },
+ {
+  "id": "libero_object_t0_i00_s0",
+  "cf": "cf_remove",
+  "rmse": 0.01406898949531354,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.04573346300774905
+ },
+ {
+  "id": "libero_spatial_t0_i00_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i00_s0",
+  "cf": "cf_swap",
+  "rmse": 0.006428069729013108,
+  "orig_success": true,
+  "success": false,
+  "label": "wrong_object",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.03138995633552888
+ },
+ {
+  "id": "libero_spatial_t0_i00_s0",
+  "cf": "cf_remove",
+  "rmse": 0.0004967822827000398,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0020461490260759163
+ },
+ {
+  "id": "libero_goal_t8_i00_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i00_s1",
+  "cf": "cf_swap",
+  "rmse": 0.010395890866474916,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.051089187230796806
+ },
+ {
+  "id": "libero_goal_t8_i00_s1",
+  "cf": "cf_remove",
+  "rmse": 0.00027373706161518466,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0012303821657824177
+ },
+ {
+  "id": "libero_object_t0_i00_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i00_s1",
+  "cf": "cf_swap",
+  "rmse": 0.012675163116075683,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.03672822384082375
+ },
+ {
+  "id": "libero_object_t0_i00_s1",
+  "cf": "cf_remove",
+  "rmse": 0.012675163116017974,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.03672822384082508
+ },
+ {
+  "id": "libero_spatial_t0_i00_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i00_s1",
+  "cf": "cf_swap",
+  "rmse": 0.01836139114297526,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.07686623844273233
+ },
+ {
+  "id": "libero_spatial_t0_i00_s1",
+  "cf": "cf_remove",
+  "rmse": 9.418900699089177e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0004716500158603587
+ },
+ {
+  "id": "libero_goal_t8_i01_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i01_s0",
+  "cf": "cf_swap",
+  "rmse": 0.007049449380151751,
+  "orig_success": true,
+  "success": false,
+  "label": "other",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "cream_cheese_1"
+  },
+  "max_abs_diff": 0.036114559539396796
+ },
+ {
+  "id": "libero_goal_t8_i01_s0",
+  "cf": "cf_remove",
+  "rmse": 9.145695675759967e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.00026637034860232944
+ },
+ {
+  "id": "libero_object_t0_i01_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i01_s0",
+  "cf": "cf_swap",
+  "rmse": 0.006283878329558696,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.019000020448522115
+ },
+ {
+  "id": "libero_object_t0_i01_s0",
+  "cf": "cf_remove",
+  "rmse": 0.006283878328864209,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.019000020444374544
+ },
+ {
+  "id": "libero_spatial_t0_i01_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i01_s0",
+  "cf": "cf_swap",
+  "rmse": 0.016799398179355742,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.0704892924231535
+ },
+ {
+  "id": "libero_spatial_t0_i01_s0",
+  "cf": "cf_remove",
+  "rmse": 0.03550854934833234,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.13375771441958517
+ },
+ {
+  "id": "libero_goal_t8_i01_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i01_s1",
+  "cf": "cf_swap",
+  "rmse": 0.01054599833377936,
+  "orig_success": true,
+  "success": false,
+  "label": "other",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "cream_cheese_1"
+  },
+  "max_abs_diff": 0.0496781186423807
+ },
+ {
+  "id": "libero_goal_t8_i01_s1",
+  "cf": "cf_remove",
+  "rmse": 0.003517054202628229,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.014272398330093417
+ },
+ {
+  "id": "libero_object_t0_i01_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i01_s1",
+  "cf": "cf_swap",
+  "rmse": 0.0754346352452626,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.21078277277924862
+ },
+ {
+  "id": "libero_object_t0_i01_s1",
+  "cf": "cf_remove",
+  "rmse": 0.07543463524525038,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.2107827727792464
+ },
+ {
+  "id": "libero_spatial_t0_i03_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i03_s0",
+  "cf": "cf_swap",
+  "rmse": 0.0051313060420500965,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.025064144703112357
+ },
+ {
+  "id": "libero_spatial_t0_i03_s0",
+  "cf": "cf_remove",
+  "rmse": 0.0010018967859392448,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.004692896884999298
+ },
+ {
+  "id": "libero_goal_t8_i02_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i02_s0",
+  "cf": "cf_swap",
+  "rmse": 0.0842553620048579,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.4667511339647422
+ },
+ {
+  "id": "libero_goal_t8_i02_s0",
+  "cf": "cf_remove",
+  "rmse": 6.332538493505155e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0003576828363207607
+ },
+ {
+  "id": "libero_object_t0_i02_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i02_s0",
+  "cf": "cf_swap",
+  "rmse": 0.024627021299261313,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.09204072530885177
+ },
+ {
+  "id": "libero_object_t0_i02_s0",
+  "cf": "cf_remove",
+  "rmse": 0.024627021299089023,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0920407253081057
+ },
+ {
+  "id": "libero_spatial_t0_i03_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i03_s1",
+  "cf": "cf_swap",
+  "rmse": 0.0020212992842039345,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.008465570919775178
+ },
+ {
+  "id": "libero_spatial_t0_i03_s1",
+  "cf": "cf_remove",
+  "rmse": 0.005806617712022278,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.025175775020568114
+ },
+ {
+  "id": "libero_goal_t8_i02_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i02_s1",
+  "cf": "cf_swap",
+  "rmse": 0.08182159011214396,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.44944866177372533
+ },
+ {
+  "id": "libero_goal_t8_i02_s1",
+  "cf": "cf_remove",
+  "rmse": 0.004837327582033728,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.024369772695836067
+ },
+ {
+  "id": "libero_object_t0_i02_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i02_s1",
+  "cf": "cf_swap",
+  "rmse": 0.033749840520045586,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.09941546199135942
+ },
+ {
+  "id": "libero_object_t0_i02_s1",
+  "cf": "cf_remove",
+  "rmse": 0.03374984052023996,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.09941546199134477
+ },
+ {
+  "id": "libero_spatial_t0_i04_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i04_s0",
+  "cf": "cf_swap",
+  "rmse": 6.768098114790254e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.0003446366487991348
+ },
+ {
+  "id": "libero_spatial_t0_i04_s0",
+  "cf": "cf_remove",
+  "rmse": 4.2809215297532755e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.00020829086883655812
+ },
+ {
+  "id": "libero_goal_t8_i03_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i03_s0",
+  "cf": "cf_swap",
+  "rmse": 0.08875188495492504,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.5252889883846712
+ },
+ {
+  "id": "libero_goal_t8_i03_s0",
+  "cf": "cf_remove",
+  "rmse": 6.735459028465246e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0003943553343743744
+ },
+ {
+  "id": "libero_object_t0_i03_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i03_s0",
+  "cf": "cf_swap",
+  "rmse": 0.021964734589528814,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.06261233816589984
+ },
+ {
+  "id": "libero_object_t0_i03_s0",
+  "cf": "cf_remove",
+  "rmse": 0.021964734590752082,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.06261233816587741
+ },
+ {
+  "id": "libero_spatial_t0_i04_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i04_s1",
+  "cf": "cf_swap",
+  "rmse": 0.00011650543870943507,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.0004495122048402411
+ },
+ {
+  "id": "libero_spatial_t0_i04_s1",
+  "cf": "cf_remove",
+  "rmse": 0.00012746005766534597,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0005806104178349702
+ },
+ {
+  "id": "libero_goal_t8_i03_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i03_s1",
+  "cf": "cf_swap",
+  "rmse": 0.012873544240129667,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.06167517578344306
+ },
+ {
+  "id": "libero_goal_t8_i03_s1",
+  "cf": "cf_remove",
+  "rmse": 0.00022375400664812292,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0008844485262589075
+ },
+ {
+  "id": "libero_object_t0_i04_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i04_s0",
+  "cf": "cf_swap",
+  "rmse": 0.0030998172790426934,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.011960300121032663
+ },
+ {
+  "id": "libero_object_t0_i04_s0",
+  "cf": "cf_remove",
+  "rmse": 0.0030998172793456308,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.01196030012182181
+ },
+ {
+  "id": "libero_spatial_t0_i05_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i05_s1",
+  "cf": "cf_swap",
+  "rmse": 0.03302854119396339,
+  "orig_success": true,
+  "success": false,
+  "label": "other",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.13116750180094372
+ },
+ {
+  "id": "libero_spatial_t0_i05_s1",
+  "cf": "cf_remove",
+  "rmse": 0.0054316966488758165,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.02503240779632976
+ },
+ {
+  "id": "libero_goal_t8_i04_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i04_s0",
+  "cf": "cf_swap",
+  "rmse": 0.08678292172879684,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.4804692954865222
+ },
+ {
+  "id": "libero_goal_t8_i04_s0",
+  "cf": "cf_remove",
+  "rmse": 0.0001019814220772966,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.00038974059779284254
+ },
+ {
+  "id": "libero_object_t0_i04_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i04_s1",
+  "cf": "cf_swap",
+  "rmse": 0.037659130717227936,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.1081376173975237
+ },
+ {
+  "id": "libero_object_t0_i04_s1",
+  "cf": "cf_remove",
+  "rmse": 0.03765913071747594,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.10813761739737893
+ },
+ {
+  "id": "libero_spatial_t0_i06_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i06_s0",
+  "cf": "cf_swap",
+  "rmse": 0.00010357474834265474,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.0005811909350863509
+ },
+ {
+  "id": "libero_spatial_t0_i06_s0",
+  "cf": "cf_remove",
+  "rmse": 7.848138595613491e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.00045636929293224604
+ },
+ {
+  "id": "libero_goal_t8_i04_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i04_s1",
+  "cf": "cf_swap",
+  "rmse": 0.02981371649168336,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.14010162067457177
+ },
+ {
+  "id": "libero_goal_t8_i04_s1",
+  "cf": "cf_remove",
+  "rmse": 0.0014001111229560502,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.006150930070214722
+ },
+ {
+  "id": "libero_object_t0_i05_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i05_s1",
+  "cf": "cf_swap",
+  "rmse": 0.01546847263810579,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.04415127949685371
+ },
+ {
+  "id": "libero_object_t0_i05_s1",
+  "cf": "cf_remove",
+  "rmse": 0.015468472638387137,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.04415127949686193
+ },
+ {
+  "id": "libero_spatial_t0_i06_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i06_s1",
+  "cf": "cf_swap",
+  "rmse": 0.00023264851785565667,
+  "orig_success": true,
+  "success": false,
+  "label": "wrong_object",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.0010543466926313805
+ },
+ {
+  "id": "libero_spatial_t0_i06_s1",
+  "cf": "cf_remove",
+  "rmse": 0.0001750761275575877,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0012371513230158282
+ },
+ {
+  "id": "libero_goal_t8_i05_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i05_s0",
+  "cf": "cf_swap",
+  "rmse": 0.005015881339156069,
+  "orig_success": true,
+  "success": false,
+  "label": "other",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "cream_cheese_1"
+  },
+  "max_abs_diff": 0.027973225537068824
+ },
+ {
+  "id": "libero_goal_t8_i05_s0",
+  "cf": "cf_remove",
+  "rmse": 0.0022609327553686056,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.012140191711420556
+ },
+ {
+  "id": "libero_object_t0_i06_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i06_s0",
+  "cf": "cf_swap",
+  "rmse": 0.01686525910520282,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.046979424809459935
+ },
+ {
+  "id": "libero_object_t0_i06_s0",
+  "cf": "cf_remove",
+  "rmse": 0.016865259104981063,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.04697942480946704
+ },
+ {
+  "id": "libero_spatial_t0_i07_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i07_s0",
+  "cf": "cf_swap",
+  "rmse": 6.55965314085446e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.0004132292738048271
+ },
+ {
+  "id": "libero_spatial_t0_i07_s0",
+  "cf": "cf_remove",
+  "rmse": 3.140413186108125e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.00016995065687197553
+ },
+ {
+  "id": "libero_goal_t8_i05_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i05_s1",
+  "cf": "cf_swap",
+  "rmse": 0.006576279531369519,
+  "orig_success": true,
+  "success": false,
+  "label": "other",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "cream_cheese_1"
+  },
+  "max_abs_diff": 0.034009969708856946
+ },
+ {
+  "id": "libero_goal_t8_i05_s1",
+  "cf": "cf_remove",
+  "rmse": 0.005197476911591771,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.026401083382468826
+ },
+ {
+  "id": "libero_object_t0_i06_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i06_s1",
+  "cf": "cf_swap",
+  "rmse": 0.015062445971526972,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.04540247093813621
+ },
+ {
+  "id": "libero_object_t0_i06_s1",
+  "cf": "cf_remove",
+  "rmse": 0.0150624459708606,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.045402470935715256
+ },
+ {
+  "id": "libero_spatial_t0_i07_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i07_s1",
+  "cf": "cf_swap",
+  "rmse": 0.00012290536914556563,
+  "orig_success": true,
+  "success": false,
+  "label": "wrong_object",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.0005615681714625786
+ },
+ {
+  "id": "libero_spatial_t0_i07_s1",
+  "cf": "cf_remove",
+  "rmse": 0.00012774816067539458,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0009550776747804246
+ },
+ {
+  "id": "libero_goal_t8_i06_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i06_s0",
+  "cf": "cf_swap",
+  "rmse": 0.02169184023100446,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "cream_cheese_1"
+  },
+  "max_abs_diff": 0.11651738411755397
+ },
+ {
+  "id": "libero_goal_t8_i06_s0",
+  "cf": "cf_remove",
+  "rmse": 0.0011399668682923944,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.006168693287830207
+ },
+ {
+  "id": "libero_object_t0_i07_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i07_s1",
+  "cf": "cf_swap",
+  "rmse": 0.0014748219845461977,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.005106521468548841
+ },
+ {
+  "id": "libero_object_t0_i07_s1",
+  "cf": "cf_remove",
+  "rmse": 0.001474821984335603,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.005106521468548397
+ },
+ {
+  "id": "libero_spatial_t0_i08_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i08_s0",
+  "cf": "cf_swap",
+  "rmse": 0.0005259652128345544,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.002310289614321448
+ },
+ {
+  "id": "libero_spatial_t0_i08_s0",
+  "cf": "cf_remove",
+  "rmse": 7.822753782318338e-05,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.00047021232812216596
+ },
+ {
+  "id": "libero_goal_t8_i06_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i06_s1",
+  "cf": "cf_swap",
+  "rmse": 0.01019449291050241,
+  "orig_success": true,
+  "success": false,
+  "label": "other",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "cream_cheese_1"
+  },
+  "max_abs_diff": 0.05342243977635519
+ },
+ {
+  "id": "libero_goal_t8_i06_s1",
+  "cf": "cf_remove",
+  "rmse": 0.0003417643981721656,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0016939158550344224
+ },
+ {
+  "id": "libero_object_t0_i08_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i08_s0",
+  "cf": "cf_swap",
+  "rmse": 0.02555223900271251,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.08261768748192289
+ },
+ {
+  "id": "libero_object_t0_i08_s0",
+  "cf": "cf_remove",
+  "rmse": 0.025552239003149572,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.08261768748193932
+ },
+ {
+  "id": "libero_spatial_t0_i08_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i08_s1",
+  "cf": "cf_swap",
+  "rmse": 0.0029518702183537007,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.013162694298342714
+ },
+ {
+  "id": "libero_spatial_t0_i08_s1",
+  "cf": "cf_remove",
+  "rmse": 0.0006397860428249041,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0023508414366593122
+ },
+ {
+  "id": "libero_goal_t8_i07_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i07_s1",
+  "cf": "cf_swap",
+  "rmse": 0.009170017899061078,
+  "orig_success": true,
+  "success": false,
+  "label": "other",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "cream_cheese_1"
+  },
+  "max_abs_diff": 0.04725976276172239
+ },
+ {
+  "id": "libero_goal_t8_i07_s1",
+  "cf": "cf_remove",
+  "rmse": 0.00023579337696349675,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0008298359595073634
+ },
+ {
+  "id": "libero_object_t0_i08_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i08_s1",
+  "cf": "cf_swap",
+  "rmse": 0.022807448219019914,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.06517278469026944
+ },
+ {
+  "id": "libero_object_t0_i08_s1",
+  "cf": "cf_remove",
+  "rmse": 0.022807448218990292,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.06517278469039978
+ },
+ {
+  "id": "libero_spatial_t0_i09_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i09_s1",
+  "cf": "cf_swap",
+  "rmse": 0.005253168567067357,
+  "orig_success": true,
+  "success": false,
+  "label": "wrong_object",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.02013407643354781
+ },
+ {
+  "id": "libero_spatial_t0_i09_s1",
+  "cf": "cf_remove",
+  "rmse": 0.0008054044424373901,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.003610521114116194
+ },
+ {
+  "id": "libero_goal_t8_i08_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i08_s0",
+  "cf": "cf_swap",
+  "rmse": 0.07099027869435709,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.3622230937643237
+ },
+ {
+  "id": "libero_goal_t8_i08_s0",
+  "cf": "cf_remove",
+  "rmse": 0.0009467911659916457,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.004128556273620632
+ },
+ {
+  "id": "libero_object_t0_i09_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i09_s0",
+  "cf": "cf_swap",
+  "rmse": 0.05926162335108966,
+  "orig_success": true,
+  "success": false,
+  "label": "wrong_object",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.15822864048892238
+ },
+ {
+  "id": "libero_object_t0_i09_s0",
+  "cf": "cf_remove",
+  "rmse": 0.060345688355554795,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.16449655799908802
+ },
+ {
+  "id": "libero_spatial_t0_i10_s0",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_spatial_t0_i10_s0",
+  "cf": "cf_swap",
+  "rmse": 0.010528343887394325,
+  "orig_success": true,
+  "success": false,
+  "label": "wrong_object",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "glazed_rim_porcelain_ramekin_1"
+  },
+  "max_abs_diff": 0.041066947397950804
+ },
+ {
+  "id": "libero_spatial_t0_i10_s0",
+  "cf": "cf_remove",
+  "rmse": 0.001257261625854288,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.004748188966436695
+ },
+ {
+  "id": "libero_goal_t8_i08_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_goal_t8_i08_s1",
+  "cf": "cf_swap",
+  "rmse": 0.03703581984030326,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1",
+   "distractor": "wine_bottle_1"
+  },
+  "max_abs_diff": 0.20484406350853934
+ },
+ {
+  "id": "libero_goal_t8_i08_s1",
+  "cf": "cf_remove",
+  "rmse": 0.0055636974318193306,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "akita_black_bowl_1"
+  },
+  "max_abs_diff": 0.02928060337640992
+ },
+ {
+  "id": "libero_object_t0_i09_s1",
+  "cf": "cf_none",
+  "rmse": 0.0,
+  "orig_success": true,
+  "success": true,
+  "label": "success",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.0
+ },
+ {
+  "id": "libero_object_t0_i09_s1",
+  "cf": "cf_swap",
+  "rmse": 0.055170430835564464,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1",
+   "distractor": "butter_1"
+  },
+  "max_abs_diff": 0.16420432137800245
+ },
+ {
+  "id": "libero_object_t0_i09_s1",
+  "cf": "cf_remove",
+  "rmse": 0.05515791271060728,
+  "orig_success": true,
+  "success": false,
+  "label": "no_effect",
+  "cf_info": {
+   "target": "alphabet_soup_1"
+  },
+  "max_abs_diff": 0.1641785762156207
+ }
+]

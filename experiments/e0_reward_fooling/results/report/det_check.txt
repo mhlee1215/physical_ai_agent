@@ -1,0 +1,63 @@
+[
+ {
+  "id": "libero_goal_t8_i00_s0",
+  "same_len": true,
+  "actions_exact": false,
+  "max_action_diff": 0.1476985216140747,
+  "max_joint_diff": 0.020721307472480244,
+  "label_same": true,
+  "labels": [
+   "success",
+   "success"
+  ]
+ },
+ {
+  "id": "libero_goal_t8_i00_s1",
+  "same_len": true,
+  "actions_exact": true,
+  "max_action_diff": 0.0,
+  "max_joint_diff": 0.0,
+  "label_same": true,
+  "labels": [
+   "success",
+   "success"
+  ]
+ },
+ {
+  "id": "libero_goal_t8_i01_s0",
+  "same_len": true,
+  "actions_exact": true,
+  "max_action_diff": 0.0,
+  "max_joint_diff": 0.0,
+  "label_same": true,
+  "labels": [
+   "success",
+   "success"
+  ]
+ },
+ {
+  "id": "libero_goal_t8_i01_s1",
+  "same_len": true,
+  "actions_exact": true,
+  "max_action_diff": 0.0,
+  "max_joint_diff": 0.0,
+  "label_same": true,
+  "labels": [
+   "success",
+   "success"
+  ]
+ },
+ {
+  "id": "libero_goal_t8_i02_s0",
+  "same_len": true,
+  "actions_exact": true,
+  "max_action_diff": 0.0,
+  "max_joint_diff": 0.0,
+  "label_same": true,
+  "labels": [
+   "success",
+   "success"
+  ]
+ }
+]
+exact action match: 4 / 5 | same outcome: 5 / 5

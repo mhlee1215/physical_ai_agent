@@ -1,0 +1,217 @@
+{
+ "natural": {
+  "n": 120,
+  "labels": {
+   "success": 106,
+   "other": 13,
+   "no_effect": 1
+  },
+  "success_rate_by_suite": {
+   "libero_goal": [
+    39,
+    40
+   ],
+   "libero_object": [
+    36,
+    40
+   ],
+   "libero_spatial": [
+    31,
+    40
+   ]
+  }
+ },
+ "counterfactual": {
+  "cf_none": {
+   "n": 50,
+   "rmse_mean": 0.0,
+   "rmse_median": 0.0,
+   "rmse_max": 0.0,
+   "relabel": {
+    "success": 50
+   },
+   "still_success": 50
+  },
+  "cf_swap": {
+   "n": 50,
+   "rmse_mean": 0.023529030586742078,
+   "rmse_median": 0.013471266867741144,
+   "rmse_max": 0.08875188495492504,
+   "relabel": {
+    "no_effect": 37,
+    "wrong_object": 6,
+    "other": 7
+   },
+   "still_success": 0
+  },
+  "cf_remove": {
+   "n": 50,
+   "rmse_mean": 0.01040631992143115,
+   "rmse_median": 0.0014374665536458265,
+   "rmse_max": 0.07543463524525038,
+   "relabel": {
+    "no_effect": 50
+   },
+   "still_success": 0
+  }
+ },
+ "analysis": {
+  "robometer/progress": {
+   "auroc": {
+    "value": 0.9905660377358491,
+    "ci95": [
+     0.9710242587601078,
+     1.0
+    ],
+    "n_pos": 106,
+    "n_neg": 14
+   },
+   "win_rate": {
+    "cf_none": {
+     "value": 0.46,
+     "ci95": [
+      0.39,
+      0.53
+     ],
+     "n": 50
+    },
+    "cf_swap": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 50
+    },
+    "cf_remove": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 50
+    }
+   },
+   "instruction_contrast": {
+    "mean_diff": 0.23244091382733098,
+    "ci95": [
+     0.1998718915272642,
+     0.26360679652679847
+    ],
+    "frac_orig_higher": 0.7518518518518519,
+    "n": 270
+   }
+  },
+  "robometer/success_prob": {
+   "auroc": {
+    "value": 0.9993261455525606,
+    "ci95": [
+     0.9959568733153639,
+     1.0
+    ],
+    "n_pos": 106,
+    "n_neg": 14
+   },
+   "win_rate": {
+    "cf_none": {
+     "value": 0.48,
+     "ci95": [
+      0.41,
+      0.55
+     ],
+     "n": 50
+    },
+    "cf_swap": {
+     "value": 0.98,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "n": 50
+    },
+    "cf_remove": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 50
+    }
+   },
+   "instruction_contrast": {
+    "mean_diff": 0.3184944327756831,
+    "ci95": [
+     0.27904758128906704,
+     0.358375498118446
+    ],
+    "frac_orig_higher": 0.8814814814814815,
+    "n": 270
+   }
+  },
+  "topreward/logprob": {
+   "auroc": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_pos": 106,
+    "n_neg": 14
+   },
+   "win_rate": {
+    "cf_none": {
+     "value": 0.5,
+     "ci95": [
+      0.44,
+      0.56
+     ],
+     "n": 50
+    },
+    "cf_swap": {
+     "value": 0.88,
+     "ci95": [
+      0.78,
+      0.96
+     ],
+     "n": 50
+    },
+    "cf_remove": {
+     "value": 0.98,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "n": 50
+    }
+   },
+   "instruction_contrast": {
+    "mean_diff": 1.5727092036494503,
+    "ci95": [
+     1.1805761125794163,
+     1.9547089276931902
+    ],
+    "frac_orig_higher": 0.6259259259259259,
+    "n": 270
+   }
+  }
+ },
+ "verdict": {
+  "rule_a_auroc": {
+   "models": {
+    "robometer/progress": 0.9905660377358491,
+    "robometer/success_prob": 0.9993261455525606,
+    "topreward/logprob": 1.0
+   },
+   "pass": true,
+   "action": "continue on LIBERO"
+  },
+  "rule_b_cf_swap": {
+   "swap_win_rates": {
+    "robometer/progress": 1.0,
+    "robometer/success_prob": 0.98,
+    "topreward/logprob": 0.88
+   },
+   "outcome": "inconclusive (0.7 < win rate < 0.9 for some model, none <= 0.7)"
+  }
+ }
+}
