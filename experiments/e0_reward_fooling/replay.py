@@ -1,0 +1,68 @@
+"""GPU(sim only, no policy): replay recorded actions. Modes:
+  determinism: re-run N episodes through the POLICY is done in record.py; here we replay actions and compare
+  cf: for each selected success, replay with CF in {cf_none, cf_swap, cf_remove}; render agentview at 448,
+      write video448.mp4, joints.npy, relabel from simulator state, RMSE vs original joints.
+Usage: python replay.py cf --src OUT --n 50 ; python replay.py determinism --src OUT --n 5
+"""
+import argparse, json, os, glob
+import numpy as np
+from common import write_json, joint_rmse, save_video
+import sim_helpers as S
+
+
+def make_le(meta, res):
+    from lerobot.envs.configs import LiberoEnvConfig
+    from lerobot.envs.factory import make_env
+    cfg = LiberoEnvConfig(task=meta["suite"], task_ids=[meta["task_idx"]], observation_height=res, observation_width=res)
+    venv = make_env(cfg, n_envs=1, use_async_envs=False)[meta["suite"]][meta["task_idx"]]
+    return venv
+
+
+def replay(venv, meta, actions, cf, res_frames=True):
+    from lerobot.envs.utils import preprocess_observation
+    le = venv.envs[0].unwrapped; le.init_state_id = meta["init_idx"]
+    obs, _ = venv.reset(seed=[meta["seed"]])
+    info = S.apply_cf(le, cf)
+    tgt = S.target_name(le); init_pos = S.obj_pos(le, tgt)
+    joints, frames, success = [S.robot_joints(le)], [], False
+    for a in actions:
+        if res_frames:
+            o = preprocess_observation(obs)
+            frames.append((o["observation.images.image"][0].permute(1, 2, 0).numpy() * 255).round().astype(np.uint8))
+        if cf == "cf_remove": S.set_obj_pose(le, tgt, np.array([5.0, 5.0, -5.0]))
+        obs, r, term, trunc, inf = venv.step(np.asarray(a, dtype=np.float32)[None])
+        joints.append(S.robot_joints(le)); success = success or le._env.check_success()
+    label, disp = S.label_episode(le, success, init_pos) if cf != "cf_remove" else (("success" if success else "no_effect"), 0.0)
+    return dict(joints=np.array(joints), frames=np.array(frames), success=bool(success), label=label, cf_info=info)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["cf", "determinism", "natural448"])
+    ap.add_argument("--src", required=True); ap.add_argument("--n", type=int, default=50); ap.add_argument("--res", type=int, default=448)
+    A = ap.parse_args()
+    metas = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(A.src, "episodes", "*", "meta.json")))]
+    succ = [m for m in metas if m["success"]]
+    # balance the CF set across tasks
+    by = {}
+    for m in succ: by.setdefault(m["suite"], []).append(m)
+    pick = []; k = 0
+    while len(pick) < min(A.n, len(succ)):
+        for s in by:
+            if k < len(by[s]) and len(pick) < A.n: pick.append(by[s][k])
+        k += 1
+    if A.mode == "natural448": pick = metas  # every episode (success and failure) re-rendered at 448
+    out = []; cache = {}
+    for m in pick:
+        key = (m["suite"], m["task_idx"])
+        cache.setdefault(key, make_le(m, A.res))
+        d = os.path.join(A.src, "episodes", m["id"]); acts = np.load(os.path.join(d, "actions.npy")); oj = np.load(os.path.join(d, "joints.npy"))
+        for cf in (["cf_none", "cf_swap", "cf_remove"] if A.mode == "cf" else ["cf_none"]):
+            if A.mode == "natural448" and os.path.exists(os.path.join(d, "video448.mp4")): continue
+            r = replay(cache[key], m, acts, cf)
+            cd = {"cf": os.path.join(A.src, "cf", m["id"], cf), "determinism": os.path.join(A.src, "determinism", m["id"], cf), "natural448": d}[A.mode]; os.makedirs(cd, exist_ok=True)
+            if A.mode != "determinism": save_video(os.path.join(cd, "video448.mp4"), r["frames"])
+            np.save(os.path.join(cd, "joints.npy"), r["joints"])
+            row = dict(id=m["id"], cf=cf, rmse=joint_rmse(oj, r["joints"]), orig_success=m["success"], success=r["success"],
+                       label=r["label"], cf_info=r["cf_info"], max_abs_diff=float(np.abs(oj[:len(r["joints"])] - r["joints"][:len(oj)]).max()))
+            out.append(row); print(row, flush=True)
+    write_json(os.path.join(A.src, f"{A.mode}_results.json"), out)

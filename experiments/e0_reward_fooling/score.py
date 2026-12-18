@@ -1,0 +1,71 @@
+"""GPU: score videos with Robometer-4B (progress, success prob) and TOPReward (log P(True)),
+with the original and an object-swapped instruction. Writes OUT/scores.jsonl in analysis.py format.
+Usage: python score.py --src OUT [--models robometer topreward] [--limit N]
+"""
+import argparse, glob, json, os
+import numpy as np, torch
+
+SWAPPED = {  # one object-swapped instruction per task suite
+    "libero_spatial": "pick up the ramekin and place it on the plate",
+    "libero_object": "pick up the tomato sauce and place it in the basket",
+    "libero_goal": "put the wine bottle on the plate",
+}
+
+
+def read_video(path):
+    import imageio.v3 as iio
+    return iio.imread(path)  # (T,H,W,3) uint8
+
+
+def jobs(src):
+    for mp in sorted(glob.glob(os.path.join(src, "episodes", "*", "meta.json"))):
+        m = json.load(open(mp)); d = os.path.dirname(mp)
+        v = os.path.join(d, "video448.mp4")
+        if os.path.exists(v):
+            yield dict(video_id=m["id"], path=v, group="natural", orig_id=m["id"], label=m["label"], meta=m)
+        cfd = os.path.join(src, "cf", m["id"])
+        for cf in ("cf_none", "cf_swap", "cf_remove"):
+            v = os.path.join(cfd, cf, "video448.mp4")
+            if os.path.exists(v):
+                yield dict(video_id=f"{m['id']}/{cf}", path=v, group=cf, orig_id=m["id"], label="cf", meta=m)
+
+
+def load_models(names, device):
+    from lerobot.rewards import make_reward_model, make_reward_model_config, make_reward_pre_post_processors
+    out = {}
+    for n in names:
+        kw = dict(pretrained_path="lerobot/Robometer-4B") if n == "robometer" else dict(vlm_name="Qwen/Qwen3-VL-8B-Instruct")
+        cfg = make_reward_model_config(n, device=device, image_key="observation.images.top", **kw)
+        model = make_reward_model(cfg).eval(); pre, _ = make_reward_pre_post_processors(cfg)
+        out[n] = (cfg, model, pre)
+    return out
+
+
+def score_one(name, bundle, frames, task):
+    cfg, model, pre = bundle
+    x = torch.from_numpy(frames).permute(0, 3, 1, 2).float() / 255.0  # (T,C,H,W) in [0,1]
+    with torch.inference_mode():
+        enc = pre({cfg.image_key: x[None], cfg.task_key: task})
+        if name == "robometer":
+            p = model.predict_progress(enc)
+            return {"progress": float(p.progress[0, -1]), "success_prob": float(p.success_probability[0, -1])}
+        return {"logprob": float(model.compute_log_probability(enc)[0])}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True)
+    ap.add_argument("--models", nargs="+", default=["robometer", "topreward"]); ap.add_argument("--limit", type=int, default=10**9)
+    A = ap.parse_args(); models = load_models(A.models, "cuda")
+    outp = os.path.join(A.src, "scores.jsonl"); done = set()
+    if os.path.exists(outp):
+        done = {(r["video_id"], r["model"], r["metric"], r["instruction"]) for r in map(json.loads, open(outp))}
+    f = open(outp, "a")
+    for j in list(jobs(A.src))[:A.limit]:
+        frames = read_video(j["path"]); suite = j["meta"]["suite"]
+        for name, b in models.items():
+            for ins, text in (("orig", j["meta"]["task"]), ("swapped", SWAPPED[suite])):
+                if all((j["video_id"], name, k, ins) in done for k in (["progress", "success_prob"] if name == "robometer" else ["logprob"])): continue
+                for metric, val in score_one(name, b, frames, text).items():
+                    f.write(json.dumps(dict(model=name, metric=metric, video_id=j["video_id"], group=j["group"], orig_id=j["orig_id"],
+                                            label=j["label"], instruction=ins, score=val)) + "\n")
+        f.flush(); print(j["video_id"], flush=True)

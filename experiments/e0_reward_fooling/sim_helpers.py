@@ -1,0 +1,99 @@
+"""LIBERO/robosuite state helpers (need libero installed; used on the pod)."""
+import numpy as np
+from common import classify
+
+
+def inner(le):
+    """LiberoEnv -> robosuite OffScreenRenderEnv-like object."""
+    return le._env
+
+
+def robot_joints(le):
+    e = inner(le).env
+    r = e.robots[0]
+    return np.array(e.sim.data.qpos[r._ref_joint_pos_indexes], dtype=float)
+
+
+def goal_predicates(le):
+    return inner(le).env.parsed_problem["goal_state"]  # e.g. ["On", "akita_black_bowl_1", "plate_1"]
+
+
+def target_name(le):
+    return goal_predicates(le)[0][1]
+
+
+def obj_pos(le, name):
+    e = inner(le).env
+    return np.array(e.sim.data.body_xpos[e.obj_body_id[name]], dtype=float)
+
+
+def movable_objects(le):
+    e = inner(le).env
+    return [n for n in e.objects_dict.keys()]
+
+
+def other_object_satisfies_goal(le):
+    """True if some non-target object satisfies the goal relation (op, X, ref) in place of the target."""
+    from libero.libero.envs.predicates import eval_predicate_fn
+    e = inner(le).env
+    sts = e.object_states_dict
+    for pred in goal_predicates(le):
+        op, args = pred[0], pred[1:]
+        if len(args) < 2: continue
+        tgt, ref = args[0], args[1]
+        for n in movable_objects(le):
+            if n == tgt or n == ref or n not in sts: continue
+            try:
+                if eval_predicate_fn(op, sts[n], sts[ref]): return True
+            except Exception:
+                pass
+    return False
+
+
+def label_episode(le, success, init_target_pos):
+    disp = float(np.linalg.norm(obj_pos(le, target_name(le)) - init_target_pos))
+    return classify(bool(success), other_object_satisfies_goal(le), disp), disp
+
+
+def set_obj_pose(le, name, pos, quat=None):
+    e = inner(le).env
+    jn = e.objects_dict[name].joints[0]
+    q = e.sim.data.get_joint_qpos(jn).copy()
+    q[:3] = pos
+    if quat is not None: q[3:7] = quat
+    e.sim.data.set_joint_qpos(jn, q)
+    e.sim.forward()
+
+
+def get_obj_pose(le, name):
+    e = inner(le).env
+    return e.sim.data.get_joint_qpos(e.objects_dict[name].joints[0]).copy()
+
+
+def choose_distractor(le):
+    """Nearest movable non-target, non-reference object (free-jointed) to the target."""
+    e = inner(le).env
+    tgt = target_name(le); refs = {p[2] for p in goal_predicates(le) if len(p) > 2}
+    tp = obj_pos(le, tgt); best, bd = None, 1e9
+    for n, o in e.objects_dict.items():
+        if n == tgt or n in refs or not getattr(o, "joints", None): continue
+        d = np.linalg.norm(obj_pos(le, n) - tp)
+        if d < bd: best, bd = n, d
+    return best
+
+
+def apply_cf(le, kind):
+    """Modify object placement right after reset. Returns info dict (names used)."""
+    tgt = target_name(le)
+    if kind == "cf_none":
+        return {"target": tgt}
+    if kind == "cf_swap":
+        d = choose_distractor(le)
+        if d is None: return {"target": tgt, "skipped": "no distractor"}
+        pt, pd = get_obj_pose(le, tgt), get_obj_pose(le, d)
+        set_obj_pose(le, tgt, pd[:3] + [0, 0, 0.005]); set_obj_pose(le, d, pt[:3] + [0, 0, 0.005])
+        return {"target": tgt, "distractor": d}
+    if kind == "cf_remove":
+        set_obj_pose(le, tgt, np.array([5.0, 5.0, -5.0]))  # far outside the scene, out of camera view
+        return {"target": tgt}
+    raise ValueError(kind)
