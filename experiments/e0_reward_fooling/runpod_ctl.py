@@ -20,9 +20,9 @@ def create_query(token, dry=False, mem=int(os.environ.get("E0_MEM", "32"))):
     agent = base64.b64encode(open(os.path.join(os.path.dirname(__file__), "pod_agent.py"), "rb").read()).decode()
     start = f"bash -c 'echo {agent} | base64 -d > /agent.py && python3 /agent.py'"
     esc = start.replace("\\", "\\\\").replace('"', '\\"')
-    MEM = mem
+    MEM = mem; CLOUD = os.environ.get("E0_CLOUD", "COMMUNITY")
     return f'''mutation {{ podFindAndDeployOnDemand(input: {{
-      cloudType: COMMUNITY, gpuCount: 1, gpuTypeId: "NVIDIA L4", name: "e0-reward-fooling",
+      cloudType: {CLOUD}, gpuCount: 1, gpuTypeId: "NVIDIA L4", name: "e0-reward-fooling",
       imageName: "{IMAGE}", containerDiskInGb: 80, volumeInGb: 60, volumeMountPath: "/workspace",
       minVcpuCount: 8, minMemoryInGb: {MEM}, ports: "8888/http", startSsh: false,
       dockerArgs: "{esc}",

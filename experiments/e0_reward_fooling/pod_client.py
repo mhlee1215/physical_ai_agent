@@ -6,7 +6,7 @@ BASE = f"https://{cfg['id']}-8888.proxy.runpod.net"
 
 
 def req(method, path, data=None, timeout=120):
-    r = urllib.request.Request(BASE + path, data, {"X-Token": cfg["token"]}, method=method)
+    r = urllib.request.Request(BASE + path, data, {"X-Token": cfg["token"], "User-Agent": "curl/8.5.0"}, method=method)
     return urllib.request.urlopen(r, timeout=timeout).read()
 
 
