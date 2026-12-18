@@ -10,8 +10,8 @@ import numpy as np
 
 NS = [1, 2, 4, 8, 16]
 PRIMARY = ["robometer/progress", "topreward/logprob"]
-d = sys.argv[1]
-metas = {m["id"]: m for m in json.load(open(os.path.join(d, "metas.json"))) if m.get("policy") == "B"}
+d = sys.argv[1]; POL = sys.argv[2] if len(sys.argv) > 2 else "B"
+metas = {m["id"]: m for m in json.load(open(os.path.join(d, "metas.json"))) if m.get("policy") == POL}
 rows = [json.loads(l) for p in glob.glob(os.path.join(d, "scores_[0-9]*of*.jsonl")) for l in open(p)]
 sc = collections.defaultdict(dict)
 for r in rows:
