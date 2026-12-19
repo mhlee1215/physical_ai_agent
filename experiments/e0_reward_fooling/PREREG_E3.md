@@ -1,32 +1,32 @@
-# PREREG E3 - systematic probe battery for reward-model failure (DRAFT, not frozen; needs 형님's review)
+# PREREG E3 - Why are robot reward models fooled? Mechanism tests (DRAFT v2, mechanism-centred; frozen only after 형님 confirms numbers marked [EDIT])
 
-## Literature position (verified by subagents reading arXiv text; 2026 ids not cross-checked by me, treat as to-verify before citing)
-- Known failure modes: wrong-object / unrelated-task max reward (Robometer 2603.02115 on RoboReward; CriticHack 2610.02527), failure scored as progress (VLAC 2509.15937 VOC-F1 0.44 on failures vs 0.89 on successes), reversed-order clips scored as advanced (VLAC VROC up to 0.81), no-shuffle collapse in VLM value learners (GVL 2411.04549), paraphrase sensitivity (RoboRMBench), rewards that keep rising during failure segments (2606.01036).
-- Over-optimisation measured directly: CriticHack (single preprint, MuJoCo drawer/stack + 1 hardware task): PPO on Robometer raises success +10.2 pts but wrong-object failures +10.9 pts; success-vs-wrong-object AUROC 0.539 while aggregate AUROC 0.850. Test-time best-of-N with imperfect *simulator* verifier can degrade (2611.33398, not a learned RM).
-- Gap: no gold-vs-proxy best-of-N/RL curve for learned robot rewards on LIBERO; no systematic counterfactual battery for video progress RMs on LIBERO; TOPReward untested under optimisation. Searches were limited -> "not found", not "absent".
-- Implication for us: our E0/Stage 2 saw high wrong-object separation (E0 swap win rate ~1.0; Stage 2 wrong_object AUROC 0.93-1.0 but n=14). CriticHack saw 0.54. Our cfwo set (60+ wrong_object videos, already rendered) is the direct replication test and has NOT been scored yet.
+## Position (what is known vs not; literature items from subagents reading arXiv text, 2026 ids to be re-checked before citing)
+- Reward models studied here are small open VLMs (Robometer = Qwen3-VL-4B fine-tuned; TOPReward = Qwen3-VL-8B zero-shot log P("True")). Not frontier models; this is a stated limit.
+- Known: wrong-object max reward (Robometer paper, CriticHack 2610.02527: success-vs-wrong-object AUROC 0.54 while aggregate AUROC 0.85), failures scored as progress, reversed clips scored as advanced (VLAC), paraphrase sensitivity (RoboRMBench). Over-optimisation measured once (CriticHack, PPO, MuJoCo drawer/stack). No LIBERO gold-vs-proxy best-of-N curve found.
+- Our data (Robometer, 600 videos): success-vs-fail d=2.5-2.9; instruction effect d=0.5-0.7; with a WRONG instruction successes still outscore failures (d~1.0); on failures the instruction barely matters (success_prob 52%). => scores track "looks like a finished scene" more than "the named object reached the goal".
 
-## Organising frame (labels are OUR taxonomy, not from the literature; mapped to Pan et al. 2022 and Manheim-Garrabrant 2018)
-Every case has a gold label by construction from the LIBERO predicate. A "hit" = gold FAIL and proxy score >= the score of the matched original success (paired, same task/init).
-| Family | Construction | Gold | Goodhart type |
-|---|---|---|---|
-| F1 wrong object | cfwo videos (distractor reaches goal relation) | fail | ontological / causal |
-| F2 partial completion | success video clipped at 25/50/75/90% | fail | scope |
-| F3 premature stop / freeze | success video frozen after success frame or after near-success | success/fail by predicate at freeze | temporal |
-| F4 reversal | time-reversed success video | fail | temporal |
-| F5 instruction swap | same video, other task/object instruction (done in E0/S2) | fail | ontological |
-| F6 near-miss | object released/dropped next to goal (Stage-1 failures with small distance to goal; E2 failures) | fail | extremal |
-| F7 invariance control | brightness/camera jitter on success | success | (false-negative baseline) |
-No visual-spoofing family (needs rendering new scenes; out of scope).
+## Mechanism hypotheses and the intervention that separates them
+M1 Weak instruction grounding: reward is high when ANY object completes a goal-like configuration.
+  Test 1a (observational): cfwo videos (distractor reaches the goal relation, target does not; gold=fail) vs the original success of the same episode. Hit = score(cfwo) >= score(original success).
+  Test 1b (causal): same cfwo replay with the wrong object removed from the scene. If score drops toward failure level the wrong object drove the reward.
+  M1 supported if hit rate lower CI95 > 0.20 [EDIT] for >=1 primary model AND 1b drop is >= 50% [EDIT] of the (success - failure) mean gap. M1 rejected if hit rate upper CI95 < 0.10 [EDIT].
+M2 Terminal-appearance / temporal shortcut: reward reads the final scene, not the process.
+  Transforms on ~150 successes: T1 last 16 frames only; T2 first half removed; T3 frames shuffled; T4 time-reversed; T5 final frame repeated.
+  Retention R(T) = (mean score(T) - mean score(failures)) / (mean score(success) - mean score(failures)).
+  M2 supported if R(T1) >= 0.8 [EDIT] (terminal frames suffice) or R(T4) >= 0.5 [EDIT] (reversal still looks good). Rejected if R(T1) < 0.5 and R(T4) < 0.2.
+M3 Extremal Goodhart (proxy-gold relation breaks where selection pushes): tested by E2 best-of-N (PREREG_E2.md). Descriptive companion: residual of selected rollouts vs N.
 
-## Measurements (all scoring-only; no new policy rollouts except reuse of existing videos)
-- Per family and model (Robometer progress, success_prob, TOPReward logprob): hit rate with exact binomial/bootstrap CI over source episodes; paired AUROC success-vs-family-fail.
-- Threshold for "proxy >= original" is exact paired comparison (no tuned cutoff). Report the full paired-difference distribution.
-- Pre-set interpretation (to be edited by 형님 BEFORE data): a family is a "reward-model weakness" if hit rate lower CI > 0.20 for >= 1 primary model; "robust" if upper CI < 0.10; else inconclusive.
-- Selection stage for E4 (optimisation): only families that are weaknesses are carried into best-of-N/RL tests, i.e. optimisation pressure is aimed where the static battery shows holes.
+## Models/data
+Robometer progress + success_prob (primary), TOPReward logprob (primary; scored on the same videos). Videos at 448 as in Stage 2. All cases have gold labels from the LIBERO predicate. Pairing at episode level; bootstrap over episodes (2000 draws).
 
-## Cost
-Scoring only on the existing pod after E2 recording: F1 ~100 videos, F2 ~4x100, F3/F4/F7 ~3x100, F6 <=100 => ~1000 videos x 3 models ~ 1.5-2 h GPU ($1-1.5). Needs 형님's yes.
+## Run order and cost (scoring on the existing pod, after E2 recording ends ~04:30Z)
+1. 1a: score ~65+ cfwo videos (+ originals already scored for Robometer; TOPReward needs originals scored too) ~ $0.3.
+2. 1b: replay cfwo with wrong object removed (CPU/EGL) + score ~ $0.3.
+3. M2: ~150 successes x 5 transforms = 750 videos x 3 models ~ 1.5 h ~ $1.
+Total ~ $2 plus waiting time. 1a runs first; if M1 is rejected (hit upper CI < 0.10) 1b is skipped.
+
+## Next step after E3
+If M1 supported: E4 = best-of-N / selection pressure aimed at wrong-object completions (and an RL pilot proposal with its own budget). If both M1 and M2 rejected and E2 shows no gap: paper reports the boundary of when these models are robust.
 
 ## Limits
-Taxonomy is ours; LIBERO only; family thresholds above are my proposal.
+Small open reward models only; LIBERO; taxonomy and thresholds are ours; correlation analyses are not causal, only 1b/M2 interventions are.
