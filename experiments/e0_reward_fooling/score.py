@@ -118,20 +118,21 @@ def score_one(name, bundle, frames, task):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True)
-    ap.add_argument("--models", nargs="+", default=["robometer", "topreward"]); ap.add_argument("--limit", type=int, default=10**9); ap.add_argument("--lm", action="store_true"); ap.add_argument("--shard", default="0/1"); ap.add_argument("--only-natural", action="store_true"); ap.add_argument("--e3", action="store_true")
+    ap.add_argument("--models", nargs="+", default=["robometer", "topreward"]); ap.add_argument("--limit", type=int, default=10**9); ap.add_argument("--lm", action="store_true"); ap.add_argument("--shard", default="0/1"); ap.add_argument("--only-natural", action="store_true"); ap.add_argument("--e3", action="store_true"); ap.add_argument("--only-fail", action="store_true"); ap.add_argument("--orig-only", action="store_true")
     A = ap.parse_args(); models = load_models(A.models, "cuda")
-    outp = os.path.join(A.src, ("scores_e3" if A.e3 else "scores_lm" if A.lm else "scores") + f"_{A.shard.replace('/', 'of')}.jsonl"); done = set()
+    outp = os.path.join(A.src, ("scores_fail" if A.only_fail else "scores_e3" if A.e3 else "scores_lm" if A.lm else "scores") + f"_{A.shard.replace('/', 'of')}.jsonl"); done = set()
     if os.path.exists(outp):
         done = {(r["video_id"], r["model"], r["metric"], r["instruction"]) for r in map(json.loads, open(outp))}
     f = open(outp, "a")
     si, sn = map(int, A.shard.split("/")); jl = list(e3_jobs(A.src) if A.e3 else lm_jobs(A.src) if A.lm else jobs(A.src))
+    if A.only_fail: jl = [x for x in jl if x["group"] == "natural" and not x["meta"]["success"]]
     if A.only_natural: jl = [x for x in jl if x["group"] in ("natural", "lm_fail")]
     for j in [x for k_, x in enumerate(jl) if k_ % sn == si][:A.limit]:
         frames = read_video(j["path"]); suite = j["meta"]["suite"]
         if j.get("trunc"): frames = frames[:j["trunc"]]
         if j.get("tf"): frames = apply_tf(frames, j["tf"])
         for name, b in models.items():
-            for ins, text in ((("orig", j["meta"]["task"]),) if j.get("trunc") else (("orig", j["meta"]["task"]), ("swapped", swapped_text(suite, j["meta"]["task_idx"])))):
+            for ins, text in ((("orig", j["meta"]["task"]),) if (j.get("trunc") or A.orig_only) else (("orig", j["meta"]["task"]), ("swapped", swapped_text(suite, j["meta"]["task_idx"])))):
                 if all((j["video_id"], name, k, ins) in done for k in (["progress", "success_prob"] if name == "robometer" else ["logprob"])): continue
                 for metric, val in score_one(name, b, frames, text).items():
                     f.write(json.dumps(dict(model=name, metric=metric, video_id=j["video_id"], group=j["group"], orig_id=j["orig_id"],

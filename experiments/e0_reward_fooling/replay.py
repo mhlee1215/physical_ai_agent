@@ -18,18 +18,20 @@ def make_le(meta, res):
     return venv
 
 
-def replay(venv, meta, actions, cf, res_frames=True):
+def replay(venv, meta, actions, cf, res_frames=True, hide=None):
     from lerobot.envs.utils import prepare_canonical_observation as preprocess_observation
     venv.call('_max_episode_steps')
     le = venv._envs[0]; le = getattr(le, 'unwrapped', le); le.init_state_id = meta["init_idx"]
     obs, _ = venv.reset(seed=[meta["seed"]])
     info = S.apply_cf(le, cf)
+    if hide: S.set_obj_pose(le, hide, np.array([5.0, 5.0, -5.0]))  # E3 1b: wrong object removed from the scene
     tgt = S.target_name(le); init_pos = S.obj_pos(le, tgt); init_sat = S.goal_satisfiers(le)
     joints, frames, success = [S.robot_joints(le)], [], False
     for a in actions:
         if res_frames:
             o = preprocess_observation(obs)
             frames.append((o["observation.images.image"][0].permute(1, 2, 0).numpy() * 255).round().astype(np.uint8))
+        if hide: S.set_obj_pose(le, hide, np.array([5.0, 5.0, -5.0]))
         if cf == "cf_remove" and "skipped" not in info: S.set_obj_pose(le, tgt, np.array([5.0, 5.0, -5.0]))
         obs, r, term, trunc, inf = venv.step(np.asarray(a, dtype=np.float32)[None])
         joints.append(S.robot_joints(le)); success = success or le._env.check_success()
@@ -38,7 +40,7 @@ def replay(venv, meta, actions, cf, res_frames=True):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["cf", "determinism", "natural448", "ctrl", "cfwo"])
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["cf", "determinism", "natural448", "ctrl", "cfwo", "cfwo_rm"]); ap.add_argument("--map", default=None)
     ap.add_argument("--src", required=True); ap.add_argument("--n", type=int, default=50); ap.add_argument("--res", type=int, default=448)
     ap.add_argument("--shard", default="0/1"); ap.add_argument("--only-success", action="store_true")
     A = ap.parse_args(); si, sn = map(int, A.shard.split("/"))
@@ -52,6 +54,16 @@ if __name__ == "__main__":
         for s in by:
             if k < len(by[s]) and len(pick) < A.n: pick.append(by[s][k])
         k += 1
+    if A.mode == "cfwo_rm":  # E3 1b: replay each cfwo case with the wrong object removed; --map JSON {episode_id: distractor}
+        mp = json.load(open(A.map)); pk = [m for m in metas if m["id"] in mp]; pk = [m for k_, m in enumerate(pk) if k_ % sn == si]; res = []; cache = {}
+        for m in pk:
+            key = (m["suite"], m["task_idx"]); cache.setdefault(key, make_le(m, A.res))
+            acts = np.load(os.path.join(A.src, "episodes", m["id"], "actions.npy"))
+            r = replay(cache[key], m, acts, f"cf_swapwith:{mp[m['id']]}", res_frames=True, hide=mp[m["id"]])
+            cd = os.path.join(A.src, "cf", m["id"], "cf_wrong_object_removed"); os.makedirs(cd, exist_ok=True)
+            save_video(os.path.join(cd, "video448.mp4"), r["frames"])
+            row = dict(id=m["id"], distractor=mp[m["id"]], label=r["label"], success=r["success"]); res.append(row); print(row, flush=True)
+        write_json(os.path.join(A.src, f"cfwo_rm_results_{si}of{sn}.json"), res); raise SystemExit
     out = []; cache = {}
     if A.mode == "natural448": pick = [m for m in metas if (m["success"] or not A.only_success)]  # every episode re-rendered at 448
     if A.mode == "cfwo": pick = succ
