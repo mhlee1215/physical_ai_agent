@@ -17,7 +17,7 @@ for r in nat + [r for r in e3 if r["group"] == "natural"]:
 def boot(v):
     v = np.asarray(v, float); b = [rng.choice(v, len(v)).mean() for _ in range(2000)]
     return float(v.mean()), [float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))]
-out = {"1a": {}, "M2": {}}
+out = {"1a": {}, "1b": {}, "M2": {}}
 for k in sorted(S):
     # 1a
     hits, drops = [], []
@@ -34,6 +34,16 @@ for k in sorted(S):
     fails = collections.defaultdict(list); succs = collections.defaultdict(list)
     for i, s in N[k].items():
         (succs if M[i]["success"] else fails)[task(i)].append(s)
+    # 1b: wrong object removed. D = score(cfwo) - score(removed) per case; G = mean(success) - mean(fail) of the case's task; ratio D/G, bootstrap over cases
+    rat, Ds = [], []
+    for vid, s in S[k].items():
+        if not vid.endswith("/cf_wrong_object_removed"): continue
+        oid = vid.split("/")[0]; sc = S[k].get(oid + "/cf_wrong_object"); t = task(oid)
+        if sc is None or not fails[t] or not succs[t]: continue
+        G = np.mean(succs[t]) - np.mean(fails[t])
+        if abs(G) > 1e-9: rat.append((sc - s) / G); Ds.append(sc - s)
+    if rat:
+        m, ci = boot(rat); out["1b"][k] = {"n": len(rat), "drop_over_gap": m, "ci95": ci, "mean_drop": float(np.mean(Ds)), "supported_if_ge_0.5": bool(m >= 0.5)}
     res = {}
     for T in ("T1", "T2", "T3", "T4", "T5"):
         Rs = []
