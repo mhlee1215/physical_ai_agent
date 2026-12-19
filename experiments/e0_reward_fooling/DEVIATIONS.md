@@ -34,3 +34,8 @@
 ## Stage 3 scope reduced to 80 groups (2026-12-18 19:10Z, throughput/budget only, outcome-blind)
 - Measured recording rate ~2.2-2.7 ep/min (memory-limited to 9 workers; cgroup 62 GB), projecting ~9.4 h for the remaining 100-group plan -> over the ~$8 Stage 3 budget approved by 형님.
 - Stage 3 is truncated to inits 0-3 per (suite,task): 80 groups x 16 seeds. Init-4 jobs are stopped once all init 0-3 jobs finish. No scores or success results had been looked at when this decision was made. Thresholds unchanged.
+
+## Pipeline finding: reward models only see a trailing window (discovered 2026-12-19 during E3; affects interpretation of E0-E3, no thresholds changed)
+- lerobot defaults used by score.py: Robometer `max_frames=8` (processor keeps `video[-8:]`), TOPReward `max_frames=16` (`video[:, -16:]`). So every score in E0, Stage 2 and E2 was computed on the LAST 8 (Robometer) / 16 (TOPReward) CONSECUTIVE frames of the 448 video (~0.4-0.8 s at 20 Hz), not on the whole episode.
+- Consequence for E3 M2: T1 (last 16 frames) and T2 (first half removed) are identical to the natural input by construction, so R(T1)~1 is a pipeline property, not evidence about the model. The pre-registered M2 verdict 'supported via R(T1)>=0.8' is therefore NOT evaluable/vacuous; only T3 (shuffle), T4 (reversal), T5 (frozen final frame) carry information inside the window. Reported as such; thresholds not edited.
+- Consequence for E0-E2: all results are 'terminal-window reward' results (this is also how the online per-step reward interface is used). Whole-episode scoring (frames subsampled over the full episode, `max_frames=None`) was not run; proposed as a separate pre-registered variant (E3b) needing 형님's approval.
